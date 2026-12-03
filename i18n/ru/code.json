@@ -478,8 +478,8 @@
     "description": "Mod kit"
   },
   "landing.modules.kit.text": {
-    "message": "Проект Unity для моделей, анимаций и масок на скелетах самой игры.",
-    "description": "Unity project for models, animations and masks on the game’s own skeletons."
+    "message": "Проект Unity для моделей, анимаций, масок и брони на скелетах самой игры.",
+    "description": "Unity project for models, animations, masks and armour on the game’s own skeletons."
   },
   "landing.boot.title": {
     "message": "Цепочка загрузки",

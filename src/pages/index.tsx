@@ -227,7 +227,7 @@ function Modules(): ReactNode {
     {icon: 'terrain', name: t('modules.terrain', 'Terrain'), to: '/docs/guides/terrain', text: t('modules.terrain.text', 'Heights, kinds and biomes, protected zones, roads, ponds, and the world’s trees and stones to place or fell.')},
     {icon: 'camera', name: t('modules.camera', 'Camera'), to: '/docs/guides/camera', text: t('modules.camera.text', 'Reading the view, modifiers that add up, cameras of a mod\u2019s own with blends.')},
     {icon: 'net', name: t('modules.net', 'Multiplayer'), to: '/docs/guides/network', text: t('modules.net.text', 'Mod check on join, message channels between players’ mods.')},
-    {icon: 'anvil', name: t('modules.kit', 'Mod kit'), to: '/docs/guides/mod-kit', text: t('modules.kit.text', 'Unity project for models, animations and masks on the game\u2019s own skeletons.')},
+    {icon: 'anvil', name: t('modules.kit', 'Mod kit'), to: '/docs/guides/mod-kit', text: t('modules.kit.text', 'Unity project for models, animations, masks and armour on the game\u2019s own skeletons.')},
   ];
   return (
     <section className={styles.parchment}>

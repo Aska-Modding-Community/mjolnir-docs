@@ -6,8 +6,8 @@ title: Animations
 
 `CharacterAnimator` plays animations on a character, the player's or a villager's alike: the game's own clips and
 a mod's, over the character's own animation. It is in the main library, `Mjolnir.SDK`. The module
-`Mjolnir.SDK.Animation` connects it to the game and adds animations and masks of a mod's own: reference
-`Mjolnir.SDK.Animation.dll` and add `using Mjolnir.SDK.Animation;` for those.
+`Mjolnir.SDK.Animation` connects it to the game and adds animations, masks and [skins](#skins) of a mod's own:
+reference `Mjolnir.SDK.Animation.dll` and add `using Mjolnir.SDK.Animation;` for those.
 
 ```csharp
 CharacterAnimator player = LocalPlayer.Animator;        // Mjolnir.SDK.Player
@@ -134,11 +134,80 @@ The example mod `Mjolnir.AnimationsExample` plays only the game's own clips: F9 
 villagers within 12 m toast back through a job, F10 dodges forward with root motion (`aska_dodge_front`), F11 waves
 while walking through the upper-body mask (`aska_wave`).
 
+## Skins
+
+A skin is a mesh of a mod's own made on a skeleton of the game, such as armour, clothes or a harness. A character wears
+it and it bends with the character's own bones. Model it in Blender on the skeleton the kit exports, and the kit builds
+it into the mod's bundle, one asset per mesh, named after the mesh's object (see
+[Armour and clothes](mod-kit.md#armour-and-clothes)).
+
+```csharp title="DogArmourMod.cs"
+using System.Collections.Generic;
+using Mjolnir.SDK;
+using Mjolnir.SDK.Animation;
+using Mjolnir.SDK.UI;
+using UnityEngine;
+
+namespace DogArmourMod;
+
+[ModManifest("author.dogarmour", "Dog Armour", "1.0.0")]
+public sealed class DogArmourMod : Mod
+{
+    private ModSkin _chest = null!;
+    private readonly List<WornSkin> _worn = new();
+
+    public override void OnLoad()
+    {
+        _chest = Skins.Add("chest", "bundles/chest", "SM_Dog_Chest");
+        HotKeys.Add(KeyGesture.Parse("F9"), Toggle);
+    }
+
+    // F9 puts the armour on every dog around, and takes it off again.
+    private void Toggle()
+    {
+        if (_worn.Count > 0)
+        {
+            foreach (WornSkin worn in _worn) worn.Dispose();
+            _worn.Clear();
+            return;
+        }
+        foreach (Animator animator in Object.FindObjectsByType<Animator>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            if (animator.avatar != null && animator.avatar.name == "dogAvatar" && _chest.Wear(animator.transform) is { } worn)
+                _worn.Add(worn);
+    }
+}
+```
+
+- `Skins.Add(name, bundle, asset)` adds the skin `asset` from the bundle file, relative to the mod's folder. The name
+  is letters, digits and underscores; the full name is `<mod id>.<name>`, and `Skins.Find` takes it. Add skins in
+  `OnLoad`; adding the same name again returns the one already added. The bundle loads when a skin of it is first worn.
+- `ModSkin.Wear(character)` puts it on and returns a `WornSkin`. `character` is the character's object or any object
+  above its skeleton. The skin's bones are found under it by their paths from the skeleton's root bone (`RigRoot/…` on
+  the dogs and the deer, `master/…` on the people and most beasts). The skin hangs under the character, so it goes
+  with it.
+- `Wear` gives `null` and logs why when the skin cannot be worn: off the main thread, the bundle or the asset missing,
+  or a character without one of its bones (a skin made for another skeleton).
+
+| `WornSkin` | What |
+|---|---|
+| `Skin` | The skin worn |
+| `IsWorn` | Whether it is still on: not taken off, and its character still in the world |
+| `IsVisible` | Shows or hides it; it stays on while hidden |
+| `Dispose()` | Takes it off |
+
+A skin is drawn on the layer of the character's own meshes. Its materials are the mod's own, from the bundle.
+
+**Not done yet:** a worn skin is shown only on the machine that put it on (see below), and nothing ties a skin to an
+item the character equips: the mod decides when to put it on and take it off.
+
 ## Multiplayer
 
 An animation played through `CharacterAnimator` is shown on the other players' machines where they run the same mod.
 There the character's place comes from the network, so neither root motion nor the walking hold apply. Emotes go the
 game's way: the character's owner plays them and the game shows them to everyone.
+
+A worn skin is not sent: each machine shows what its own mods put on. A mod that dresses a character does so on every
+machine that runs it, as it decides there.
 
 ## Console
 

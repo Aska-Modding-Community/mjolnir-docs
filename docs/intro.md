@@ -29,12 +29,13 @@ Tested: single player, hosting a world, and the mod check between a host and a c
 | Add weapons, armour or food | [Weapons, armour and food](guides/content/equipment.md) |
 | Add buildings, and things to do at them | [Buildings](guides/content/buildings.md), [Interactions](guides/interactions.md) |
 | Play animations on the player or villagers | [Animations](guides/animations.md) |
+| Dress a character in armour or clothes made in Blender | [Skins](guides/animations.md#skins), [Armour and clothes](guides/mod-kit.md#armour-and-clothes) |
 | Deal or change damage, follow deaths | [Combat](guides/combat.md) |
 | Raise, level or paint the ground, plant trees or lay a road | [Terrain](guides/terrain.md) |
 | Dig a pond and fill it with water | [Ponds](guides/terrain.md#ponds) |
 | Make a tool of the mod's own, worked with the mouse | [Mouse and keyboard](guides/ui/input.md), [Tools on the ground](guides/terrain.md#tools-on-the-ground) |
 | Change the camera, or show one of the mod's own | [Camera](guides/camera.md) |
-| Make models, animations and masks | [The mod kit](guides/mod-kit.md) |
+| Make models, animations, masks and armour | [The mod kit](guides/mod-kit.md) |
 | Send data between players | [Multiplayer](guides/network.md) |
 | Know how the loader works | [Architecture](architecture.md) |
 | Build Mjolnir itself | [Building from source](contributing/building.md) |
@@ -49,7 +50,7 @@ A mod references the main library `Mjolnir.SDK` and only the modules it uses, ea
 | `Mjolnir.SDK.UI` | `Mjolnir.SDK.UI` | Windows, dialogs, HUD elements and markers, notifications, menu entries, tabs in the game's own windows, hotkeys, the mouse and keyboard, the player's controls for a mod's tool, a palette in the build menu's look, controls cloned from the game's interface |
 | `Mjolnir.SDK.Player` | `Mjolnir.SDK.Player` | The local player: spawn and death, health, stamina, food, water, warmth, stamina costs, position and teleport |
 | `Mjolnir.SDK.Content` | `Mjolnir.SDK.Content` | Items, weapons, armour and food, recipes, buildings, status effects, models from AssetBundles, the item catalog |
-| `Mjolnir.SDK.Animation` | `Mjolnir.SDK.Animation` | Animations and masks of a mod's own from its AssetBundle; connects `CharacterAnimator` to the game |
+| `Mjolnir.SDK.Animation` | `Mjolnir.SDK.Animation` | Animations, masks and skins (armour, clothes) of a mod's own from its AssetBundle; connects `CharacterAnimator` to the game |
 | `Mjolnir.SDK.Net` | `Mjolnir.SDK.Net` | The players of a session and message channels between their mods. Every session checks that a joining player's mods match the host's |
 | `Mjolnir.SDK.AI` | `Mjolnir.SDK.AI` | The settlement's villagers, jobs of a mod's own, interactions at buildings for the player and villagers |
 | `Mjolnir.SDK.World` | `Mjolnir.SDK.World` | The world's clock |

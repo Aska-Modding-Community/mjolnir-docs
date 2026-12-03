@@ -5,6 +5,7 @@ title: The mod kit
 # The mod kit
 
 `unity/Mjolnir.ModKit` in the repository is a Unity project for a mod's assets: item models, animations and masks,
+armour and clothes,
 built into AssetBundles for the game. It runs on the game's own Unity version, **6000.3.12f1**, with **HDRP** 17.3.0,
 the game's render pipeline.
 
@@ -44,8 +45,8 @@ first, or build from its menu and run the script with `-SkipBuild`.
 
 Animations and masks are made on the game's own skeletons:
 
-1. Start the game with Mjolnir once. It writes the characters' skeletons (bone names and their pose, nothing else of
-   the game) to `Mjolnir/ModKit/rigs/`.
+1. Start the game with Mjolnir once. It writes the skeletons of its people, animals and enemies (bone names and their
+   pose, nothing else of the game) to `Mjolnir/ModKit/rigs/`.
 2. Run **Mjolnir → Rigs → Import from the Game**. It makes `Assets/Mjolnir/Rigs/<rig>.prefab`, each with an Animator
    and a generic avatar:
 
@@ -53,8 +54,10 @@ Animations and masks are made on the game's own skeletons:
 |---|---|
 | `ragnar`, `aska` | The player's male and female characters |
 | `peasant_male`, `peasant_female` | Villagers |
+| `Dog`, `Wolf`, `Bear`, `DeerF`, `Draugar`, `Skeleton`… | The game's animals and enemies, 36 skeletons; `Dog` is the pet dog and the hostile one |
 
-The bones' names are the same on all four, so a clip made on one plays on the others; their proportions differ.
+The people's bones have the same names on all four, so a clip made on one plays on the others; their proportions
+differ.
 `CharacterAnimator.Rig` names a character's skeleton in the game.
 
 Two settings on Mjolnir's settings page in the game (the Mjolnir window's **Settings**) bring more of the game into the
@@ -62,8 +65,8 @@ kit. Both are off by default:
 
 | Setting | What the game writes to `Mjolnir/ModKit` | In the kit |
 |---|---|---|
-| Characters' models for the kit | The people's meshes and their colour, normal and mask maps, about 160 MB | Import dresses the skeletons in them, the default hair and beard on |
-| The game's animations for the kit | Every clip that moves the people's skeleton, some 730 | Preview Animation lists them to play on the characters |
+| Characters' models for the kit | The meshes of the people, animals and enemies with their colour, normal and mask maps, about 900 MB | Import dresses the skeletons in them, the people's default hair and beard on |
+| The game's animations for the kit | Every clip that moves a skeleton of the game, some 920 | Preview Animation lists them to play on the characters |
 
 What the game writes there is its own: it stays on your computer, out of git and out of every bundle.
 
@@ -124,6 +127,26 @@ LocalPlayer.Animator.Play(wave, new AnimationOptions { Mask = waveMask });      
 ```
 
 See [Animations](animations.md).
+
+## Armour and clothes
+
+A mesh a character wears, such as armour for the dog, is modelled on a skeleton of the game and skinned to its bones.
+The mod puts it on a character with `Skins.Add` and `Wear` (see [Skins](animations.md#skins)).
+
+1. **Mjolnir → Rigs → Export as FBX**, and in Blender **File → Import → FBX** the skeleton the mesh is for, such as
+   `Build/Rigs/Dog.fbx`.
+2. Model the mesh over the skeleton in its rest pose, as imported, and skin it to the bones (an Armature modifier with
+   weights). Do not move or pose the armature.
+3. Name each material slot after a material of the mod, an `HDRP/Lit` `.mat` file anywhere in the mod's folder, such as
+   `MAT_Dog_Chest_Leather`. The kit puts those materials on the mesh. A slot without one keeps a plain material without
+   textures, and the build warns about it.
+4. **File → Export → FBX** into a bundle folder of the mod, without an animation: a file that carries one goes into the
+   bundle as its clips, not as a mesh.
+
+The bundle takes each skinned mesh of the file as an asset named after the mesh's object in Blender, such as
+`SM_Dog_Chest`. Blender's bones carry a scale of their own, so the kit binds the mesh to the game's skeleton again: each
+bone must stand within 1 mm of the game's at rest, or the mesh is left out and the build names the bone. A file of
+several meshes gives several assets; of two meshes of one name in a bundle the second is left out, with a warning.
 
 ## The game's assets stay out
 
