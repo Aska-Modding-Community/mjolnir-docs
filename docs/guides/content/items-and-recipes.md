@@ -135,6 +135,12 @@ same item returns the first.
 A recipe is a copy of a game recipe, by default the rope's (`Item_Binders_BasicRope`). It takes that recipe's kind and
 menu section, and is made where that recipe is made: for the rope, by hand and at the workshop of every level.
 
+Some of the game's recipes have the asset name of the item they make: `Item_Materials_LinenThread` is both the linen
+thread and its recipe, and so is `Item_Materials_Linen`. Where an item is meant (an ingredient in `Needs`,
+`Items.Give`, an item's `basedOn`) such a name is the item; a recipe's `basedOn` is the recipe, and a place in
+`MadeAt` the structure. Before Mjolnir 0.4.11 the name was the recipe, so a recipe that needed linen thread could
+never be crafted.
+
 ### Where a recipe is made
 
 `MadeAt(place)` replaces the base's places. Call it once per place:
