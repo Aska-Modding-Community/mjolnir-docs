@@ -139,7 +139,7 @@ while walking through the upper-body mask (`aska_wave`).
 A skin is a mesh of a mod's own made on a skeleton of the game, such as armour, clothes or a harness. A character wears
 it and it bends with the character's own bones. Model it in Blender on the skeleton the kit exports, and the kit builds
 it into the mod's bundle, one asset per mesh, named after the mesh's object (see
-[Armour and clothes](mod-kit.md#armour-and-clothes)).
+[Armour and clothes](mod-kit.md#armour-and-clothes)). Skins need Mjolnir 0.4.10 or later.
 
 ```csharp title="DogArmourMod.cs"
 using System.Collections.Generic;

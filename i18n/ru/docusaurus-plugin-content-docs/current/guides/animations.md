@@ -139,7 +139,7 @@ public sealed class BowMod : Mod
 Скин — собственный меш мода, сделанный на скелете игры: броня, одежда, упряжь. Персонаж его надевает, и скин
 сгибается вместе с собственными костями персонажа. Моделируйте его в Blender на скелете, который экспортирует mod kit, а
 mod kit соберёт его в бандл мода, по ассету на меш, с именем объекта меша (см.
-[Броня и одежда](mod-kit.md#armour-and-clothes)).
+[Броня и одежда](mod-kit.md#armour-and-clothes)). Скинам нужен Mjolnir 0.4.10 или новее.
 
 ```csharp title="DogArmourMod.cs"
 using System.Collections.Generic;

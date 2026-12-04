@@ -394,7 +394,7 @@ function Status(): ReactNode {
             <span className={styles.statusTitle}>{t('status.works', 'Available')}</span>
             <ul>
               <li>{t('status.works.1', 'Single player, hosting, joining a host with the same mods')}</li>
-              <li>{t('status.works.2', 'UI, player, items, weapons and armour, buildings, characters, combat, villagers, interactions, animations, world clock, terrain, camera, multiplayer, console')}</li>
+              <li>{t('status.works.2', 'UI, player, items, weapons and armour, buildings, characters, combat, villagers, interactions, animations and skins, world clock, terrain, camera, multiplayer, console')}</li>
               <li>{t('status.works.3', 'Interop generated locally and regenerated after game updates')}</li>
             </ul>
           </div>
@@ -402,7 +402,7 @@ function Status(): ReactNode {
             <span className={styles.statusTitle}>{t('status.todo', 'Planned')}</span>
             <ul>
               <li>{t('status.todo.1', 'Villager jobs, stat modifiers and terrain changes checked on joined clients')}</li>
-              <li>{t('status.todo.2', 'Worn models for armour, buildings with a function of their own')}</li>
+              <li>{t('status.todo.2', 'Skins worn with an equipped item and seen by every player, buildings with a function of their own')}</li>
               <li>{t('status.todo.3', 'Ponds and mod content checked on joined clients')}</li>
               <li>{t('status.todo.4', 'A check after a game update: which game members a module has lost, in the log and the Mods window')}</li>
             </ul>

@@ -67,6 +67,21 @@ lore = "Coiled so it does not tangle."
 
 An omitted description or lore shows nothing. See [Localization](../../concepts/localization.md).
 
+### The hover card's picture
+
+The inventory's hover card shows the item's icon. `WithPreview(picture)` gives it a picture of its own instead, a PNG
+or JPG relative to the mod's folder:
+
+```csharp
+twine.WithPreview("items/twine_card.png");
+```
+
+The game's items show a wide picture there, 2 : 1 (1024 × 512): the item close up in the world, on a rock, planks or a
+stand, the forest out of focus behind it. The card keeps a picture's proportions, so a square one shows smaller than
+the game's. `PreviewPath` gives the full path of the picture, or null while the card shows the icon.
+
+`WithPreview` needs Mjolnir 0.4.10 or later.
+
 ## Kinds of items
 
 An item stands on a game item in one of two ways:

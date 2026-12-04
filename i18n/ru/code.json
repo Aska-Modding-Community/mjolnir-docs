@@ -534,7 +534,7 @@
     "description": "Single player, hosting, joining a host with the same mods"
   },
   "landing.status.works.2": {
-    "message": "Интерфейс, игрок, предметы, оружие и броня, постройки, персонажи, бой, жители, взаимодействия, анимации, часы мира, рельеф, камера, мультиплеер, консоль",
+    "message": "Интерфейс, игрок, предметы, оружие и броня, постройки, персонажи, бой, жители, взаимодействия, анимации и скины, часы мира, рельеф, камера, мультиплеер, консоль",
     "description": "UI, player, items, weapons and armour, buildings, characters, combat, villagers, interactions, animations, world clock, terrain, camera, multiplayer, console"
   },
   "landing.status.works.3": {
@@ -550,7 +550,7 @@
     "description": "Villager jobs, stat modifiers and terrain changes checked on joined clients"
   },
   "landing.status.todo.2": {
-    "message": "Модели надетой брони, постройки с собственным назначением",
+    "message": "Скины, надетые вместе с предметом и видимые всем игрокам, постройки с собственным назначением",
     "description": "Worn models for armour, buildings with a function of their own"
   },
   "landing.status.api": {
